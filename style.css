@@ -1615,3 +1615,7 @@ html {
     width: min(850px, 100vw);
   }
 }
+
+/* Shared portfolio navigation: accommodate all eight links before collapsing. */
+@media (min-width: 1101px) { .nav { gap: clamp(12px,1.45vw,24px); } .nav a { white-space: nowrap; } .nav-wrap { gap: 16px; } }
+@media (min-width: 801px) and (max-width: 1100px) { .nav-cta { display: none; } .menu-toggle { display: block; } .nav { position: absolute; top: 82px; left: 0; right: 0; width: 100%; max-height: calc(100dvh - 82px); overflow-y: auto; display: none; flex-direction: column; padding: 24px; background: #14120e; border-bottom: 1px solid var(--line); gap: 20px; } .nav.open { display: flex; } }
