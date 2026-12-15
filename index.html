@@ -24,7 +24,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="portfolio-reviews.css" />
+    <link rel="stylesheet" href="people-stories.css" />
     <script src="script.js" defer></script>
+    <script src="reviews-showcase.js" defer></script>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="logo.png" />
     <link rel="shortcut icon" type="image/png" href="logo.png" />
@@ -425,6 +428,18 @@
           </div>
         </div>
       </section>
+<section class="section container ndc-editorial-more" aria-labelledby="ndcEditorialHeading">
+      <div class="section-label reveal">THE WORK BEHIND THE WORK</div>
+      <div class="section-header reveal">
+        <h2 class="section-heading" id="ndcEditorialHeading">More than a release.<br /><em>A commitment to improve.</em></h2>
+        <p>How we approach everyday product decisions while the company grows.</p>
+      </div>
+      <div class="ndc-editorial-grid">
+        <article class="ndc-editorial-card reveal"><span>01 / LISTEN</span><h3>Closer to real workflows.</h3><p>We learn by studying the tasks people repeat and by taking their questions seriously. A registration operator asking for a faster document flow can reveal more than a long list of abstract feature requests. Those conversations help shape a product around time saved and steps simplified.</p></article>
+        <article class="ndc-editorial-card reveal"><span>02 / REFINE</span><h3>The details are the product.</h3><p>Reliable exports, readable invoices, consistent sorting, sensible permissions and responsive screens are not optional polish. They determine whether software can fit into a working business. We keep revisiting these details as new requirements emerge.</p></article>
+        <article class="ndc-editorial-card reveal"><span>03 / LEARN</span><h3>Build with curiosity.</h3><p>Our portfolio reaches from dealership automation into financial workspaces and experimental AI. Each project helps us learn a different part of software engineering, while reminding us to distinguish practical, available features from work still under development.</p></article>
+      </div>
+    </section>
       <section id="team" class="section container team-section" aria-labelledby="team-heading">
         <div class="section-label reveal">05 / MEET THE TEAM</div>
         <div class="section-header reveal">
@@ -476,6 +491,26 @@
           </article>
         </div>
       </section>
+      <section id="reviews" class="section ndc-reviews-section" aria-labelledby="ndcReviewsTitle">
+      <div class="container">
+        <div class="section-label reveal">CUSTOMER EXPERIENCES / LIVE FEEDBACK</div>
+        <div class="section-header reveal">
+          <h2 id="ndcReviewsTitle" class="section-heading">Real voices.<br /><em>Everyday impact.</em></h2>
+          <p>Reviews published by our team from the people who use NDC in their daily workflow. Feedback is displayed directly from our server.</p>
+        </div>
+        <p id="ndcReviewsStatus" class="ndc-reviews-status" role="status" aria-live="polite">Loading customer stories…</p>
+        <div class="ndc-review-navigation" role="group" aria-label="Browse customer reviews">
+          <button type="button" id="ndcReviewsPrev" aria-label="Previous customer reviews" aria-controls="ndcReviewCards">&larr;</button>
+          <span>Swipe or scroll to explore</span>
+          <button type="button" id="ndcReviewsNext" aria-label="Next customer reviews" aria-controls="ndcReviewCards">&rarr;</button>
+        </div>
+        <div id="ndcReviewCards" class="ndc-review-cards" tabindex="0" role="region" aria-label="Customer reviews, horizontally scrollable"></div>
+        <div class="ndc-reviews-actions">
+          <button id="ndcReviewsMore" class="btn btn-outline" type="button" hidden>More customer stories</button>
+          <button id="ndcReviewsRetry" class="btn btn-outline" type="button" hidden>Try again</button>
+        </div>
+      </div>
+    </section>
       <section class="section container statement-section reveal">
         <div class="statement-art">✳</div>
         <p>YOUR TEAM HAS BETTER THINGS TO DO THAN REPEAT THE SAME TASKS.</p>

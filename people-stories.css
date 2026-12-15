@@ -1,0 +1,22 @@
+
+/* Editorial cards and expanded member profiles */
+.people-stories .section-header{margin-bottom:45px}
+.people-stories-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.person-story{padding:clamp(24px,4vw,48px);border:1px solid #6a562d;border-radius:22px;background:linear-gradient(140deg,#201b13,#10100e);max-width:100%;min-width:0}
+.person-story-top{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.person-monogram{width:68px;height:68px;display:grid;place-items:center;background:#d7bd5518;border:1px solid #d7bd554a;border-radius:18px;color:var(--purple);font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:700}
+.person-code{font-size:20px}
+.person-index{color:var(--purple);font-size:11px;font-weight:700;letter-spacing:.14em}
+.person-story h3{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;margin:26px 0 10px}
+.person-designation{font-size:14px;color:#e4ce8b;font-weight:700;margin-bottom:30px}
+.person-story > p:not(.person-designation){font-size:15px;line-height:1.95;color:#d0c7b4;max-width:85ch;margin-bottom:22px}
+.person-focus-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--line);padding-top:25px}
+.person-focus-list span{border:1px solid #d7bd5537;background:#d7bd550d;color:#e9d8a3;padding:8px 12px;border-radius:999px;font-size:11px}
+.ndc-editorial-more .section-header{margin-bottom:42px}
+.ndc-editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ndc-editorial-card{padding:32px;border:1px solid var(--line);background:linear-gradient(145deg,#211e17,#11100e);border-radius:20px;min-width:0}
+.ndc-editorial-card > span{font-size:11px;letter-spacing:.15em;color:var(--purple);font-weight:700}
+.ndc-editorial-card h3{font-size:24px;letter-spacing:-.035em;margin:26px 0 15px}
+.ndc-editorial-card p{font-size:14px;line-height:1.9;color:var(--muted);margin:0}
+@media(max-width:850px){.ndc-editorial-grid{grid-template-columns:1fr}.person-story{padding:27px 24px}}
+@media(max-width:540px){.person-story>p:not(.person-designation){font-size:14px}.person-story-top{gap:12px}.person-index{font-size:10px}}
