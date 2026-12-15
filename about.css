@@ -1,0 +1,92 @@
+/* About page — extends the portfolio's existing black and gold design system. */
+.about-page { background: var(--bg); }
+.about-page .section { scroll-margin-top: 88px; }
+.about-page .section-heading { max-width: 800px; }
+.about-page .nav a[aria-current="page"] { color: var(--purple); font-weight: 700; }
+.about-hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(40px,6vw,90px); align-items: center; min-height: 670px; padding-block: clamp(80px,9vw,140px); }
+.about-hero-copy { min-width: 0; }
+.about-hero h1 { font-size: clamp(46px,5.6vw,78px); line-height: 1.08; margin: 28px 0; max-width: 820px; }
+.about-lead { font-size: clamp(18px,2vw,22px); line-height: 1.6; max-width: 670px; color: var(--text); }
+.about-lead-secondary { max-width: 610px; font-size: 15px; line-height: 1.85; color: var(--muted); }
+.about-hero .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
+.about-hero-art { min-height: 455px; position: relative; display: grid; place-items: center; isolation: isolate; }
+.about-art-ring { position: absolute; width: min(100%,440px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(215,189,85,.24); box-shadow: 0 0 0 50px rgba(215,189,85,.035), inset 0 0 70px #d7bd550c; background: radial-gradient(circle, #b9963725, transparent 70%); }
+.about-art-panel { z-index: 1; width: min(100%,395px); padding: 27px; border: 1px solid #786334; border-radius: 20px; background: linear-gradient(145deg,#2b2519,#11100d 75%); box-shadow: 0 26px 70px #0009; }
+.art-kicker { display: flex; justify-content: space-between; gap: 10px; color: #eadba9; font-size: 10px; font-weight: 700; letter-spacing: .12em; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+.art-status { color: #d7bd55; white-space: nowrap; }
+.art-stage { display: flex; align-items: center; gap: 18px; padding: 10px 0; }
+.art-stage > span { display: grid; place-items: center; flex: 0 0 43px; height: 43px; border-radius: 12px; background: #d7bd5518; border: 1px solid #d7bd5540; color: #f1d77c; font-family: "Space Grotesk",sans-serif; font-weight: 700; }
+.art-stage strong,.art-stage small { display: block; }
+.art-stage strong { font-size: 16px; }
+.art-stage small { color: var(--muted); font-size: 12px; }
+.art-connector { height: 20px; width: 1px; margin-left: 21px; background: linear-gradient(#d7bd5580,transparent); }
+.art-footnote { margin: 19px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: #b6a987; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.about-story-section { background: linear-gradient(135deg,#15130e,#0c0c0b); border-block: 1px solid var(--line); }
+.story-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(32px,7vw,110px); }
+.story-intro .section-heading { margin-top: 24px; }
+.story-prose p { color: #cbc3b1; font-size: 15px; line-height: 1.95; margin-bottom: 24px; }
+.story-prose strong { color: var(--text); }
+.story-quote { position: relative; border-left: 3px solid var(--purple); padding: 8px 0 8px 25px; margin-top: 30px; }
+.story-quote > span { color: var(--purple); font-family: Georgia,serif; font-size: 44px; line-height: 1; display: block; }
+.story-quote p { color: #f0ddac; font-size: 19px; line-height: 1.65; margin: 0; }
+.journey-section .section-header { margin-bottom: 64px; }
+.journey-timeline { list-style: none; padding: 0; margin: 0; max-width: 1000px; }
+.journey-item { display: grid; grid-template-columns: 74px minmax(0,1fr); gap: 24px; }
+.journey-rail { display: flex; align-items: center; flex-direction: column; height: 100%; }
+.journey-rail span { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid #8a7139; border-radius: 50%; background: #2b2314; color: #f3d982; font-family: "Space Grotesk",sans-serif; font-size: 15px; font-weight: 700; }
+.journey-rail::after { content:""; width: 1px; flex: 1; margin-top: 10px; background: linear-gradient(#9d8144,#ffffff15); }
+.journey-item:last-child .journey-rail::after { display:none; }
+.journey-content { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(140deg,#1b1914,#10100e); padding: clamp(24px,3.5vw,38px); margin-bottom: 26px; }
+.journey-date,.product-kind,.value-index { font-size: 10px; letter-spacing: .17em; color: #e2c978; font-weight: 700; }
+.journey-date { margin-bottom: 15px; }
+.journey-content h3 { font-size: clamp(22px,3vw,30px); letter-spacing: -.035em; margin-bottom: 14px; }
+.journey-content > p:not(.journey-date) { color: var(--muted); max-width: 760px; font-size: 14px; line-height: 1.85; }
+.journey-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.journey-tags span { font-size: 11px; color: #d8caa9; border: 1px solid #ffffff1a; border-radius: 7px; padding: 6px 10px; background: #ffffff08; }
+.values-section { background: #12110d; border-block: 1px solid var(--line); }
+.values-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.value-card { min-width: 0; padding: 30px 24px; background: #1c1a15; border: 1px solid var(--line); border-radius: 18px; }
+.value-card h3 { margin: 30px 0 15px; font-size: 22px; letter-spacing: -.035em; }
+.value-card p { color: var(--muted); font-size: 13px; line-height: 1.8; margin:0; }
+.about-product-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.about-product-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 32px; border-radius: 20px; border: 1px solid #6f582b; background: linear-gradient(145deg,#262116,#12110e); }
+.about-product-card h3 { font-size: 27px; margin: 33px 0 12px; letter-spacing: -.045em; }
+.about-product-card p { font-size: 14px; line-height: 1.85; color: var(--muted); margin-bottom: 30px; flex: 1; }
+.about-product-card .inline-link { font-size: 13px; color: #f1d77c; }
+.product-muted-link { font-size: 12px; color: #b4a98f; }
+.about-team-section .team-grid { margin-top: 40px; }
+.about-team-section .team-card { height: 100%; }
+.about-next-section { background: linear-gradient(120deg,#272013,#100f0c); border-block: 1px solid #66512b; }
+.next-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(35px,7vw,100px); align-items: center; }
+.next-layout .section-heading { margin-top: 25px; }
+.next-layout p { font-size: 15px; color: #d4cbb8; line-height: 1.9; }
+.next-layout .btn { margin-top: 18px; }
+.about-page a:focus-visible,.about-page button:focus-visible { outline: 2px solid #f4da82; outline-offset: 4px; }
+@media (max-width: 1050px) {
+ .about-hero { grid-template-columns: 1fr 1fr; gap: 25px; }
+ .values-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .about-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+ .about-hero,.story-layout,.next-layout { grid-template-columns: minmax(0,1fr); }
+ .about-hero { padding-top: 70px; min-height: 0; }
+ .about-hero-art { min-height: 360px; }
+ .about-product-grid { grid-template-columns: minmax(0,1fr); }
+ .journey-section .section-header { margin-bottom: 40px; }
+}
+@media (max-width: 540px) {
+ .about-hero { padding-block: 64px 56px; }
+ .about-hero h1 { font-size: clamp(39px,10.4vw,53px); overflow-wrap: anywhere; }
+ .about-hero .hero-actions { flex-direction: column; align-items: stretch; }
+ .about-art-panel { padding: 20px; }
+ .about-hero-art { min-height: 335px; }
+ .journey-item { grid-template-columns: 42px minmax(0,1fr); gap: 10px; }
+ .journey-rail span { width: 38px; height: 38px; font-size: 12px; }
+ .journey-content { padding: 21px 18px; }
+ .values-grid { grid-template-columns: minmax(0,1fr); }
+ .value-card,.about-product-card { padding: 26px 22px; }
+ .story-quote p { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .about-hero .btn { transition: none; }
+}
