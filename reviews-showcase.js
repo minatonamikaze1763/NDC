@@ -4,9 +4,9 @@
     const root=document.getElementById('ndcReviewCards');if(!root)return;
     const status=document.getElementById('ndcReviewsStatus'),more=document.getElementById('ndcReviewsMore'),retry=document.getElementById('ndcReviewsRetry');
     const previous=document.getElementById('ndcReviewsPrev'),nextButton=document.getElementById('ndcReviewsNext');
-    const move=direction=>root.scrollBy({left:direction*(root.clientWidth*.85),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    const move=direction=>root.scrollBy({left:direction*(root.clientWidth*.85),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     function navigation(){previous.disabled=root.scrollLeft<2;nextButton.disabled=root.scrollLeft+root.clientWidth>=root.scrollWidth-2;}
-    previous.onclick=()=>move(-1);nextButton.onclick=()=>move(1);root.addEventListener('scroll',navigation,{passive:true});new ResizeObserver(navigation).observe(root);
+    previous.onclick=()=>move(-1);nextButton.onclick=()=>move(1);root.addEventListener('scroll',navigation,{passive:true});if(typeof ResizeObserver==='function')new ResizeObserver(navigation).observe(root);else window.addEventListener('resize',navigation,{passive:true});
     root.addEventListener('keydown',event=>{if(event.target!==root)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1);}});
     let page=0,busy=false,total=0;const api='https://server.nextdimensioncustoms.in';
     const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -39,7 +39,10 @@
     async function load(reset=false){
       if(busy)return;busy=true;more.disabled=retry.disabled=true;retry.hidden=true;status.textContent=reset?'Loading customer stories…':'Loading more reviews…';
       try{
-        const next=reset?1:page+1,response=await fetch(api+'/api/public/reviews?page='+next,{cache:'no-store',headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+        const next=reset?1:page+1,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+        let response;
+        try { response=await fetch(api+'/api/public/reviews?page='+next,{cache:'no-store',headers:{Accept:'application/json'},credentials:'omit',signal:controller.signal}); }
+        finally { clearTimeout(timeout); }
         if(!response.ok)throw Error('Unavailable');const data=await response.json();if(!Array.isArray(data.records))throw Error('Unavailable');
         const firstNew=root.children.length;if(reset)root.replaceChildren();for(const row of data.records)if(row&&typeof row==='object')root.append(card(row));if(!reset&&root.children[firstNew])root.scrollTo({left:root.children[firstNew].offsetLeft-root.offsetLeft,behavior:'auto'});page=next;total=Number(data.total)||0;
         status.textContent=total?'Customer feedback, shared with you.':'Customer stories are coming soon. Published reviews will appear here.';more.hidden=page*12>=total;

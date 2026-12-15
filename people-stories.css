@@ -20,3 +20,9 @@
 .ndc-editorial-card p{font-size:14px;line-height:1.9;color:var(--muted);margin:0}
 @media(max-width:850px){.ndc-editorial-grid{grid-template-columns:1fr}.person-story{padding:27px 24px}}
 @media(max-width:540px){.person-story>p:not(.person-designation){font-size:14px}.person-story-top{gap:12px}.person-index{font-size:10px}}
+
+/* Link each team card to its full biography, on both portfolio pages. */
+.team-story-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding-bottom:4px;border-bottom:1px solid #d7bd5570;color:#f1d77c;font-size:13px;font-weight:700;line-height:1.6;transition:color .2s,border-color .2s}
+.team-story-link:hover{color:#fff0be;border-color:#fff0be}
+.team-story-link:focus-visible{outline:2px solid #f4da82;outline-offset:4px}
+.person-story{scroll-margin-top:110px}
