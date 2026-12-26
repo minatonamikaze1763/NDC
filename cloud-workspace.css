@@ -1,4 +1,4 @@
-/* NDC Cloud Workspace — dedicated portfolio showcase */
+/* DealerSphere — dedicated portfolio showcase */
 .cw-page .cw-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center;min-height:670px;padding-block:110px}
 .cw-page .cw-hero h1{font-size:clamp(42px,5vw,76px);letter-spacing:-.065em}
 .cw-page .cw-hero .eyebrow{font-size:10px}
