@@ -103,21 +103,30 @@ class Layout:
             if wide or len(row)==cols:flush()
         flush()
     def table(self,n):
-        ratio=[.31,.19,.31,.19] if "price-table" in n["cls"] else [.25,.21,.32,.22] if "booking-table" in n["cls"] else [.17,.61,.22]
+        ratio=[.31,.19,.31,.19] if "price-table" in n["cls"] else [.25,.21,.32,.22] if "booking-table" in n["cls"] else ([.15,.20,.16,.27,.22] if len(kids(kids(kids(n)[0])[0]))==5 else [.17,.61,.22])
         widths=[r*CW for r in ratio]
-        rows=[(True,kids(kids(n)[0])[0])]+[(False,r) for r in kids(kids(n)[1])]
-        for head,row in rows:
+        rows=[("head",kids(kids(n)[0])[0])]+[("body",r) for r in kids(kids(n)[1])]
+        for group in kids(n)[2:]:
+            if group["tag"]=="tfoot": rows.extend(("foot",r) for r in kids(group))
+        for kind,row in rows:
             cells=kids(row)
+            head=kind=="head"; foot=kind=="foot"
+            spans=[int(cell.get("colSpan",1)) for cell in cells]
+            assert sum(spans)==len(widths),(n["cls"],spans)
+            cell_widths=[];col=0
+            for span in spans:
+                cell_widths.append(sum(widths[col:col+span]));col+=span
             sz=(8.1 if head else 9.1)*self.s
-            all_lines=[wrap(flatten(cell),sz,widths[j]-10,head or "docket-amount" in cell["cls"]) for j,cell in enumerate(cells)]
+            all_lines=[wrap(flatten(cell),sz,cell_widths[j]-10,head or foot or "docket-amount" in cell["cls"]) for j,cell in enumerate(cells)]
             height=max(len(l) for l in all_lines)*sz*1.23+9*self.s
             x=M
             for j,cell in enumerate(cells):
-                self.rect(x,self.y-height,widths[j],height,PALE if head else white,LINE)
+                width=cell_widths[j]
+                self.rect(x,self.y-height,width,height,PALE if head or foot else white,LINE)
                 isnum="docket-amount" in cell["cls"]
                 for k,line in enumerate(all_lines[j]):
-                    self.draw(line,x+widths[j]-5 if isnum else x+5,self.y-5-sz-k*sz*1.23,sz,head or isnum,GOLD if head else INK,"right" if isnum else "left")
-                x+=widths[j]
+                    self.draw(line,x+width-5 if isnum else x+5,self.y-5-sz-k*sz*1.23,sz,head or foot or isnum,GOLD if head else INK,"right" if isnum else "left")
+                x+=width
             self.y-=height
         self.y-=11*self.s
     def total(self,n):
@@ -176,6 +185,7 @@ class Layout:
         self.c.showPage();self.c.save();return True
 
 for slug,tree in docs.items():
+    if len(sys.argv)>3 and slug not in sys.argv[3:]:continue
     path=dest/(slug+".pdf")
     for scale in (1.0,.96,.92,.88,.84,.80):
         out=io.BytesIO();renderer=Layout(out,scale)
@@ -188,6 +198,10 @@ for slug,tree in docs.items():
         assert len(pdf)==1
         page=pdf[0];text=page.get_text()
         assert "DEMO ONLY" in text and "not valid for transactions" in text and "NOT REGISTERED" in text
+        if slug=="sale-docket":
+            for expected in ("Payment date","Receipt / transaction","REC0000001","TRAN0000001","REC0000002","REC0000003","Advance Booking","28/12/2026","30/12/2026","Total received","₹91,736.00","₹5,000.00","₹43,368.00","₹0.00"):
+                assert expected in " ".join(text.split()),(slug,expected)
+            assert text.count("₹91,736.00")>=3, "Final sale price, actually received and receipt total must reconcile"
         for word in page.get_text("words"):
             assert 0<=word[0] and 0<=word[1] and word[2]<=page.rect.width and word[3]<=page.rect.height,(slug,word)
         pix=page.get_pixmap(matrix=fitz.Matrix(1.65,1.65),alpha=False)
