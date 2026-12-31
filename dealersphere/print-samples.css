@@ -1,0 +1,30 @@
+/* Public, self-contained preview gallery. Uses only the sample PDFs and their rendered previews. */
+.ds-print-showcase {scroll-margin-top:100px}
+.ds-print-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ds-print-card {
+  display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1fr);align-items:stretch;
+  min-width:0;overflow:hidden;border:1px solid #65512f;border-radius:20px;
+  background:linear-gradient(145deg,#242017,#141311 76%);
+}
+.ds-print-preview {
+  position:relative;display:flex;align-items:center;justify-content:center;min-width:0;
+  padding:24px 17px;background:radial-gradient(ellipse at 50% 28%,#6b542c55,transparent 76%),#100f0d;
+  border-right:1px solid #544326;text-decoration:none;
+}
+.ds-print-preview img {
+  display:block;width:100%;height:auto;max-width:233px;aspect-ratio:595/842;object-fit:contain;
+  border-radius:3px;background:#fff;box-shadow:0 12px 25px #0009;transition:transform .22s ease;
+}
+.ds-print-preview:hover img {transform:translateY(-3px)}
+.ds-print-preview:focus-visible,.ds-print-actions a:focus-visible {outline:2px solid #f5d77e;outline-offset:-4px}
+.ds-print-copy {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(18px,2.4vw,30px)}
+.ds-print-copy h3 {font-family:"Space Grotesk",sans-serif;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;color:#f6f2e8}
+.ds-print-copy p {color:#c5bdab;font-size:.9rem;line-height:1.6;margin:0 0 16px}
+.ds-print-detail {color:#f0d37a;font-size:1rem;font-weight:700;margin-bottom:20px;line-height:1.4;overflow-wrap:anywhere}
+.ds-print-actions {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;width:100%}
+.ds-print-actions .btn {font-size:.78rem;min-height:40px;padding:9px 14px;justify-content:center;white-space:nowrap}
+.ds-print-download {color:#e8d49a;font-size:.79rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:10px 1px}
+.ds-print-note {font-size:.86rem;line-height:1.65;color:#bdb5a3;margin:18px 0 0;max-width:90ch}
+@media(max-width:1080px){.ds-print-card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.ds-print-preview{padding:17px 12px}.ds-print-copy{padding:18px}.ds-print-actions{gap:7px}}
+@media(max-width:850px){.ds-print-grid{grid-template-columns:1fr}.ds-print-card{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.ds-print-preview{padding:24px}.ds-print-copy{padding:26px}}
+@media(max-width:470px){.ds-print-card{grid-template-columns:1fr}.ds-print-preview{border-right:0;border-bottom:1px solid #544326;padding:20px}.ds-print-preview img{max-width:200px}.ds-print-copy{padding:22px}.ds-print-actions .btn{flex:0 1 auto}}
