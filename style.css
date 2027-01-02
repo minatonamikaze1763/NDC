@@ -1823,3 +1823,13 @@ html {
   .ndc-workflow-file { padding: 9px; }
   .ndc-product-vahan .ndc-workflow-stage { padding: 10px 8px; gap: 7px; }
 }
+
+/* Product heading rhythm: consistent breathing room after category badges. */
+.work-section .product-showcase .product-info > .product-badge + h3 {
+  margin-top: 22px;
+}
+@media (max-width: 540px) {
+  .work-section .product-showcase .product-info > .product-badge + h3 {
+    margin-top: 18px;
+  }
+}
