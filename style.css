@@ -1619,3 +1619,157 @@ html {
 /* Shared portfolio navigation: accommodate all eight links before collapsing. */
 @media (min-width: 1101px) { .nav { gap: clamp(12px,1.45vw,24px); } .nav a { white-space: nowrap; } .nav-wrap { gap: 16px; } }
 @media (min-width: 801px) and (max-width: 1100px) { .nav-cta { display: none; } .menu-toggle { display: block; } .nav { position: absolute; top: 82px; left: 0; right: 0; width: 100%; max-height: calc(100dvh - 82px); overflow-y: auto; display: none; flex-direction: column; padding: 24px; background: #14120e; border-bottom: 1px solid var(--line); gap: 20px; } .nav.open { display: flex; } }
+
+
+/* Individual product identities: intentional visual variety, shared NDC design language. */
+.work-section .product-showcase {
+  margin: 24px 0 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #1b1915;
+  border-color: #62512d;
+}
+.work-section .product-info { min-width: 0; }
+.work-section .product-art {
+  min-width: 0;
+  min-height: 440px;
+  padding: 46px 32px 55px;
+  background: #211d16;
+  isolation: isolate;
+}
+.work-section .product-art-caption {
+  bottom: 18px;
+  font-size: 9px;
+  letter-spacing: .13em;
+  text-align: center;
+}
+.work-section .product-art svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #dfc16d;
+}
+.work-section .ndc-product-dealersphere { display: flex; flex-direction: column; }
+.ndc-product-dealersphere .product-info { padding: 42px 48px 28px; }
+.ndc-product-dealersphere .product-mark { margin-top: 18px; }
+.ndc-product-dealersphere .feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin-block: 18px; }
+.ndc-product-dealersphere .product-art { min-height: 370px; padding: 22px 42px 48px; }
+.ndc-dashboard-shell {
+  width: min(100%, 820px);
+  border: 1px solid #756038;
+  border-radius: 16px;
+  background: #151411;
+  overflow: hidden;
+}
+.ndc-dashboard-header,.ndc-dashboard-footer,.ndc-finance-heading,.ndc-tools-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ndc-dashboard-header { border-bottom: 1px solid #50442d; padding: 13px 20px; }
+.ndc-dashboard-header > div { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.ndc-dashboard-header small,.ndc-dashboard-footer,.ndc-dashboard-summary > span,.ndc-tools-head span,.ndc-tools-head > small {
+  font-size: 9px; letter-spacing: .12em; color: #b6a57c;
+}
+.ndc-dashboard-monogram { display: grid; place-items: center; width: 38px; height: 38px; background: #d7bd55; border-radius: 9px; font-weight: 800; color: #211b0b; }
+.ndc-dashboard-dots { color: #b6a57c; font-size: 10px; }
+.ndc-dashboard-summary { display: flex; flex-direction: column; gap: 5px; padding: 18px 20px 4px; }
+.ndc-dashboard-summary strong { font-size: clamp(17px, 2.5vw, 23px); }
+.ndc-dashboard-summary small { color: #c1b396; }
+.ndc-module-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; padding: 16px 20px 22px; }
+.ndc-module-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid #51452c; background: #252119; border-radius: 10px; min-width: 0; }
+.ndc-module-tile strong { font-size: 12px; }
+.ndc-module-tile small { font-size: 10px; line-height: 1.5; color: #b6aa91; }
+.ndc-dashboard-footer { border-top: 1px solid #50442d; padding: 11px 20px; }
+.ndc-dashboard-footer > span:last-child { display: inline-flex; align-items: center; gap: 4px; }
+.ndc-dashboard-footer svg { width: 14px!important; height: 14px!important; }
+.ndc-product-vahan .product-art { grid-column: 1; grid-row: 1; }
+.ndc-product-vahan .product-info { grid-column: 2; grid-row: 1; }
+.ndc-workflow-sheet { width: min(100%, 375px); padding: 23px; border: 1px solid #756038; border-radius: 16px; background: #14130f; }
+.ndc-sheet-top { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; align-items: center; margin-bottom: 22px; }
+.ndc-sheet-top > span { grid-row: span 2; }
+.ndc-sheet-top strong { font-size: 16px; }
+.ndc-sheet-top small { color: #b6a57c; font-size: 9px; letter-spacing: .13em; }
+.ndc-workflow-stage { display: flex; align-items: center; gap: 10px; padding: 14px 10px; background: #262218; border: 1px solid #4f432d; border-radius: 10px; }
+.ndc-workflow-stage > div { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.ndc-workflow-stage strong { font-size: 12px; }
+.ndc-workflow-stage small { font-size: 10px; color: #b6aa91; }
+.ndc-workflow-stage .ndc-stage-num { font-size: 10px; color: #d7bd55; }
+.ndc-workflow-stage .ndc-stage-check svg { width: 17px; height: 17px; color: #a5c79a; }
+.ndc-stage-line { display: block; width: 1px; height: 16px; margin-left: 27px; background: #8a7646; }
+.ndc-workflow-ready { display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 22px; color: #e6cf8c; font-size: 11px; letter-spacing: .08em; }
+.ndc-product-vault { grid-template-columns: minmax(0,1fr) minmax(0,1.08fr)!important; }
+.ndc-product-vault .product-art { background: #1d211c; }
+.ndc-finance-window { width: min(100%, 480px); padding: 21px; border-radius: 16px; border: 1px solid #636344; background: #121711; }
+.ndc-finance-heading { margin-bottom: 18px; }
+.ndc-finance-heading > div { display: flex; flex-direction: column; gap: 5px; }
+.ndc-finance-heading span { font-size: 10px; color: #d7bd55; letter-spacing: .13em; }
+.ndc-finance-heading strong { font-size: 18px; }
+.ndc-finance-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.ndc-finance-metrics > div { display: flex; flex-direction: column; gap: 5px; background: #25291f; border: 1px solid #494c39; padding: 13px; border-radius: 10px; }
+.ndc-finance-metrics small { font-size: 10px; color: #d9c9a5; }
+.ndc-finance-metrics strong { font-size: 24px; color: #d7bd55; }
+.ndc-finance-metrics span { font-size: 10px; color: #b4b5a5; }
+.ndc-finance-chart { margin-top: 14px; background: #1c221b; border-radius: 10px; padding: 15px; }
+.ndc-chart-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.ndc-chart-heading strong { font-size: 12px; }
+.ndc-chart-heading small { color: #a6a999; font-size: 10px; }
+.ndc-finance-chart > svg { width: 100%!important; height: auto!important; margin-top: 10px; }
+.ndc-chart-legend { display: flex; gap: 20px; }
+.ndc-chart-legend span { font-size: 10px; color: #b6baa9; }
+.ndc-chart-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #d7bd55; margin-right: 5px; }
+.ndc-chart-legend span:last-child i { background: #9b9c8b; }
+.ndc-finance-bottom { display: flex; align-items: center; gap: 10px; padding-top: 16px; font-size: 11px; color: #d9c9a5; }
+.ndc-product-recorder { display: flex; flex-direction: column; align-items: stretch; }
+.ndc-product-recorder .product-info { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 46px 40px 24px; }
+.ndc-product-recorder .product-mark { margin: 16px 0 9px; }
+.ndc-product-recorder .product-description { max-width: 650px; }
+.ndc-product-recorder .feature-list { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; row-gap: 0; margin: 16px 0 24px; }
+.ndc-product-recorder .product-art { min-height: 340px; padding: 22px 32px 48px; }
+.ndc-record-frame { width: min(100%,650px); border: 1px solid #756038; border-radius: 14px; background: #11110f; overflow: hidden; }
+.ndc-recorder-top { display: flex; align-items: center; gap: 9px; padding: 12px 18px; background: #2a251b; font-size: 10px; letter-spacing: .08em; }
+.ndc-recorder-top > span:last-child { margin-left: auto; color: #ccb98d; }
+.ndc-recorder-light { height: 9px; width: 9px; background: #c95750; border-radius: 50%; }
+.ndc-record-monitor { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 190px; gap: 9px; background: #181917; }
+.ndc-record-monitor > svg { width: 55px!important; height: 55px!important; color: #d7bd55; }
+.ndc-record-monitor strong { font-size: 16px; }
+.ndc-record-monitor small { color: #b9b2a2; }
+.ndc-recorder-controls { display: flex; justify-content: center; gap: 11px; padding: 12px; border-top: 1px solid #49412e; }
+.ndc-recorder-controls span { display: flex; align-items: center; gap: 8px; background: #30291e; padding: 9px 15px; border-radius: 8px; font-size: 11px; }
+.ndc-recorder-controls svg { width: 16px!important; height: 16px!important; }
+.ndc-product-tools { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr)!important; }
+.ndc-product-tools .product-art { background: #222019; }
+.ndc-tools-shell { width: min(100%,470px); padding: 22px; background: #15140f; border: 1px solid #756038; border-radius: 16px; }
+.ndc-tools-head { padding-bottom: 16px; }
+.ndc-tools-head > div { display: flex; flex-direction: column; gap: 5px; }
+.ndc-tools-head strong { font-size: 18px; }
+.ndc-tools-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.ndc-tools-tile { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 14px; min-height: 90px; border-radius: 11px; background: #28251c; border: 1px solid #55472c; }
+.ndc-tools-tile span { font-size: 11px; overflow-wrap: anywhere; }
+.ndc-tools-footer { margin-top: 17px; font-size: 9px; color: #b6a57c; letter-spacing: .13em; text-align: center; }
+@media (max-width: 800px) {
+  .work-section .product-showcase, .ndc-product-vault, .ndc-product-tools { grid-template-columns: minmax(0,1fr)!important; }
+  .work-section .product-art { min-height: 370px; }
+  .ndc-product-vahan .product-art, .ndc-product-vahan .product-info { grid-column: 1; grid-row: auto; }
+  .ndc-product-vahan .product-art { order: 2; }
+  .ndc-product-vahan .product-info { order: 1; }
+  .ndc-product-dealersphere .product-info, .ndc-product-recorder .product-info { padding: 32px 25px 23px; }
+  .ndc-product-dealersphere .product-art { padding: 24px 22px 45px; }
+  .ndc-module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ndc-product-dealersphere .feature-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .work-section .product-art { min-height: 310px; padding: 22px 15px 46px; }
+  .ndc-product-dealersphere .product-art { padding: 18px 13px 45px; }
+  .ndc-dashboard-header,.ndc-dashboard-footer { padding-inline: 12px; }
+  .ndc-dashboard-summary { padding-inline: 12px; }
+  .ndc-module-grid { padding: 12px; gap: 7px; }
+  .ndc-module-tile { padding: 10px; }
+  .ndc-product-recorder .product-info { padding: 30px 20px 18px; }
+  .ndc-product-recorder .feature-list { justify-content: flex-start; text-align: left; }
+  .ndc-record-monitor { min-height: 150px; }
+  .ndc-tools-shell, .ndc-workflow-sheet, .ndc-finance-window { padding: 14px; }
+  .ndc-tools-tile { min-height: 78px; padding: 10px; }
+  .ndc-tools-grid { gap: 7px; }
+  .ndc-tools-head > small { max-width: 90px; text-align: right; }
+}
