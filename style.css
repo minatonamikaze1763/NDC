@@ -1773,3 +1773,53 @@ html {
   .ndc-tools-grid { gap: 7px; }
   .ndc-tools-head > small { max-width: 90px; text-align: right; }
 }
+
+
+/* DealerSphere compact flagship redesign: introduction and module grid share a row. */
+.work-section .ndc-product-dealersphere { display: block; }
+.ndc-dealer-top { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: stretch; }
+.ndc-dealer-top .product-info { padding: clamp(28px,3.5vw,46px); align-self: center; }
+.ndc-dealer-top .product-info h3 { font-size: clamp(30px,3vw,43px); line-height: 1.14; }
+.ndc-dealer-top .product-description { max-width: 48ch; }
+.ndc-dealer-top .product-actions { margin-top: 24px; }
+.work-section .ndc-dealer-top .product-art { min-height: 360px; padding: 26px 24px 45px; }
+.ndc-dealer-top .ndc-dashboard-shell { width: 100%; max-width: 540px; }
+.ndc-dealer-top .ndc-module-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ndc-dealer-top .ndc-module-tile { gap: 6px; padding: 11px; }
+.ndc-dealer-top .ndc-module-tile svg { width: 21px; height: 21px; }
+.ndc-dealer-features { border-top: 1px solid #55472f; padding: 23px clamp(28px,3.5vw,46px) 29px; }
+.ndc-dealer-features h4 { margin: 0 0 16px; font-size: 17px; letter-spacing: -.02em; }
+.ndc-product-dealersphere .ndc-dealer-features .feature-list { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; gap: 4px 24px; }
+.ndc-product-dealersphere .ndc-dealer-features .feature-list li { margin: 5px 0; line-height: 1.65; }
+
+/* VAHAN full-height visual workspace: meaningful document and process elements. */
+.work-section .ndc-product-vahan .product-art { padding: 34px 24px 54px; }
+.ndc-product-vahan .ndc-workflow-sheet { width: min(100%,440px); padding: 24px; }
+.ndc-product-vahan .ndc-sheet-top { margin-bottom: 17px; }
+.ndc-workflow-files { display: grid; gap: 7px; }
+.ndc-workflow-file { display: flex; gap: 10px; align-items: center; padding: 11px 12px; border-radius: 8px; border: 1px solid #4f432d; background: #242119; font-size: 11px; }
+.ndc-workflow-file > span:nth-child(2) { flex: 1; min-width: 0; }
+.ndc-workflow-file svg { width: 19px!important; height: 19px!important; }
+.ndc-workflow-file .ndc-stage-check svg { color: #9cbb87; width: 16px!important; height: 16px!important; }
+.ndc-workflow-connector { display: grid; place-items: center; height: 28px; color: #d7bd55; font-size: 19px; }
+.ndc-workflow-steps { display: grid; gap: 7px; }
+.ndc-product-vahan .ndc-workflow-stage { padding: 11px 10px; }
+.ndc-product-vahan .ndc-workflow-stage > svg { width: 21px; height: 21px; }
+.ndc-product-vahan .ndc-workflow-ready { padding: 17px 0 0; }
+@media (max-width: 950px) {
+  .ndc-dealer-top { grid-template-columns: minmax(0,1fr); }
+  .ndc-dealer-top .product-info { padding: 28px 26px; }
+  .work-section .ndc-dealer-top .product-art { min-height: 330px; }
+  .ndc-dealer-top .ndc-dashboard-shell { max-width: 650px; }
+  .ndc-product-dealersphere .ndc-dealer-features .feature-list { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 540px) {
+  .ndc-dealer-top .product-info { padding: 27px 22px; }
+  .ndc-dealer-features { padding: 23px 22px; }
+  .work-section .ndc-dealer-top .product-art { padding: 17px 12px 45px; min-height: 310px; }
+  .ndc-dealer-top .ndc-module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .work-section .ndc-product-vahan .product-art { padding: 18px 12px 44px; }
+  .ndc-product-vahan .ndc-workflow-sheet { padding: 14px; }
+  .ndc-workflow-file { padding: 9px; }
+  .ndc-product-vahan .ndc-workflow-stage { padding: 10px 8px; gap: 7px; }
+}
